@@ -18,7 +18,7 @@ const configration = {
 export const databaseConnection = async () => {
     try {
         await sql.connect(configration)
-        console.log("DataBase is connected secussesfully! ")
+        console.log("DataBase is connected successfully! ")
     } catch (err) {
         console.log(err)
     }

@@ -1,12 +1,28 @@
+//importing and load enviroment variables first 
+import 'dotenv/config'
+
+//then loading the core and loacal
 import express from 'express'
-import dotenv from 'dotenv'
+import cors from 'cors'
 import {databaseConnection} from './config/databseconnection.js'
+import logger from './middleware/logger.js'
+import loginRouter from './router/login.js'
 
+//creting the instance and port configration 
 const app = express();
-dotenv.config()
+const port = process.env.PORT || 5000
 
+//then global middleware
+app.use(cors())
+app.use(express.json())
+app.use(logger)
 
-const port = process.env.PORT || 3000
+//then router
+app.use('/login', loginRouter)
+
+//then global error handler
+
+// then databae connection and starting the server
 databaseConnection()
 
 app.listen(port,()=>{
