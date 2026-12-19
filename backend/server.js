@@ -7,6 +7,7 @@ import cors from 'cors'
 import {databaseConnection} from './config/databseconnection.js'
 import logger from './middleware/logger.js'
 import loginRouter from './router/login.js'
+import registerRouter from './router/register.js'
 
 //creting the instance and port configration 
 const app = express();
@@ -19,6 +20,7 @@ app.use(logger)
 
 //then router
 app.use('/login', loginRouter)
+app.use('/register', registerRouter)
 
 //then global error handler
 
