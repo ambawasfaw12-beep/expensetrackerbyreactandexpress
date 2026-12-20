@@ -12,8 +12,7 @@ const registerModel = async(email, password, userName)=>{
         VALUES(
         @email,
         @password,
-        @userName,
-        @role
+        @userName
         )`)
 }
 

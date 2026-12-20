@@ -8,6 +8,7 @@ import {databaseConnection} from './config/databseconnection.js'
 import logger from './middleware/logger.js'
 import loginRouter from './router/login.js'
 import registerRouter from './router/register.js'
+import expenseRouter from './router/expense.js'
 
 //creting the instance and port configration 
 const app = express();
@@ -21,6 +22,7 @@ app.use(logger)
 //then router
 app.use('/login', loginRouter)
 app.use('/register', registerRouter)
+app.use('/expense', expenseRouter)
 
 //then global error handler
 

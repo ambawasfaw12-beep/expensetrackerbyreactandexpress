@@ -2,15 +2,15 @@ import registerModel from "../model/registermodel.js"
 
 const registerController = async (req, res) => {
     try {
-        const reqBody = req.body
+        const {email, password, userName} = req.body
 
-        if (!reqBody.email || !reqBody.password || !reqBody.userName) {
+        if (!email || !password || !userName) {
             res.status(400).json({
                 message: "Please fill in all required fields"
             })
         }
         
-        const result = await registerModel(reqBody.email, reqBody.password, reqBody.userName)
+        const result = await registerModel(email, password, userName)
 
         if (result.rowsAffected[0] === 0) {
             res.status(422).json({

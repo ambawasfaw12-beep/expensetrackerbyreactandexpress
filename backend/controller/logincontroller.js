@@ -2,14 +2,14 @@ import loginModle from "../model/loginmodle.js"
 
 const loginController = async (req, res) => {
     try {
-        const reqBody = req.body
-        if (!reqBody.email || !reqBody.password) {
+        const {email, password} = req.body
+        if (!email || !password) {
             return res.json({
                 message: "Invalid Input"
             })
         }
 
-        const result = await loginModle(reqBody.email, reqBody.password)
+        const result = await loginModle(email, password)
 
         if (result.recordset.length === 0) {
             return res.json({
