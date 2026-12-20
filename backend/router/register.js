@@ -1,4 +1,4 @@
-import express, { json } from "express";
+import express from "express";
 import registerController from "../controller/registercontroller.js";
 
 const registerRouter = express.Router()

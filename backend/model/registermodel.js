@@ -8,7 +8,7 @@ const registerModel = async(email, password, userName)=>{
     .input('password', sql.VarChar, password)
     .input('userName', sql.VarChar, userName)
     .query(`
-        INSERT INTO Users
+        INSERT INTO  Users(email, password, userName)
         VALUES(
         @email,
         @password,

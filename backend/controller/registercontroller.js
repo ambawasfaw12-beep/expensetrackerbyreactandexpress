@@ -1,29 +1,38 @@
 import registerModel from "../model/registermodel.js"
+import loginModle from "../model/loginmodle.js"
 
 const registerController = async (req, res) => {
     try {
-        const {email, password, userName} = req.body
+        const { email, password, userName } = req.body
 
         if (!email || !password || !userName) {
             res.status(400).json({
                 message: "Please fill in all required fields"
             })
         }
-        
-        const result = await registerModel(email, password, userName)
+        const checkUser = await loginModle(email, password)
 
-        if (result.rowsAffected[0] === 0) {
-            res.status(422).json({
-                message: "User not created"
-            })
+        if (checkUser.recordset.length == 0) {
+            const result = await registerModel(email, password, userName)
+
+            if (result.rowsAffected[0] === 0) {
+                res.status(422).json({
+                    message: "User not created"
+                })
+            }
+
+            else {
+                res.status(201).json({
+                    message: "Account created successfully"
+                })
+            }
         }
 
         else {
-            res.status(201).json({
-                message: "Account has been created"
+            res.status(409).json({
+                message: "An account with this email already exists"
             })
         }
-
     }
     catch (err) {
         console.log(err)
