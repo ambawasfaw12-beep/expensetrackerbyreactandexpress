@@ -2,6 +2,7 @@ import sql from 'mssql'
 import dotenv from 'dotenv'
 
 dotenv.config()
+let pool
 
 const configration = {
     server: process.env.DB_SERVER,
@@ -17,9 +18,13 @@ const configration = {
 
 export const databaseConnection = async () => {
     try {
-        await sql.connect(configration)
-        console.log("DataBase is connected successfully! ")
+        if (!pool) {
+            pool = await sql.connect(configration)
+            console.log("DataBase is connected successfully! ")
+        }
+        return pool;
     } catch (err) {
+        pool = undefined 
         console.log(err)
     }
 }

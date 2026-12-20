@@ -6,7 +6,7 @@ const registerController = async (req, res) => {
         const { email, password, userName } = req.body
 
         if (!email || !password || !userName) {
-            res.status(400).json({
+            return res.status(400).json({
                 message: "Please fill in all required fields"
             })
         }
@@ -16,27 +16,27 @@ const registerController = async (req, res) => {
             const result = await registerModel(email, password, userName)
 
             if (result.rowsAffected[0] === 0) {
-                res.status(422).json({
+                return res.status(422).json({
                     message: "User not created"
                 })
             }
 
             else {
-                res.status(201).json({
+                return res.status(201).json({
                     message: "Account created successfully"
                 })
             }
         }
 
         else {
-            res.status(409).json({
+            return res.status(409).json({
                 message: "An account with this email already exists"
             })
         }
     }
     catch (err) {
         console.log(err)
-        res.status(500).json({
+        return res.status(500).json({
             message: "Server error"
         })
     }
