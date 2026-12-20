@@ -1,10 +1,11 @@
 import loginModle from "../model/loginmodle.js"
+import generateToken from "../JWT/jwtGenerator.js"
 
 const loginController = async (req, res) => {
     try {
-        const {email, password} = req.body
+        const { email, password } = req.body
         if (!email || !password) {
-            return res.json({
+            return res.status(400).json({
                 message: "Invalid Input"
             })
         }
@@ -12,19 +13,26 @@ const loginController = async (req, res) => {
         const result = await loginModle(email, password)
 
         if (result.recordset.length === 0) {
-            return res.json({
+            return res.status(404).json({
                 message: []
             })
         }
-
-        return res.json({
-            message: result.recordset
+        const [{ id, email: userEmail, userName, role }] = result.recordset
+        const token = generateToken(id, userName, role)
+        res.status(200).json({
+            message: "Login successful",
+            token: token,
+            user: {
+                id: id,
+                email: userEmail,
+                userName: userName,
+                role: role
+            }
         })
-
     }
     catch (err) {
         console.log(err)
-        return res.json({
+        return res.status(500).json({
             message: "Server error"
         })
     }
