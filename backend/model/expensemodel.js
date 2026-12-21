@@ -1,7 +1,7 @@
 import sql from '../config/databseconnection.js'
 import { databaseConnection } from '../config/databseconnection.js'
 
-const expenseModel = async (type, name, amount) => {
+const expenseModel = async (type, name, amount, UserID) => {
 
     const pool = await databaseConnection()
 
@@ -20,12 +20,14 @@ const expenseModel = async (type, name, amount) => {
             .request()
             .input('type', sql.VarChar, type)
             .input('name', sql.VarChar, name)
+            .input('userId', sql.Int, UserID)
             .query(`
-        INSERT INTO Categories(name, type)
+        INSERT INTO Categories(name, type, userId)
         OUTPUT INSERTED.id
         VALUES (
         @name,
-        @type
+        @type,
+        @userId
             )`)
 
         const categoryID = categoryResult.recordset[0].id
@@ -35,11 +37,12 @@ const expenseModel = async (type, name, amount) => {
             .request()
             .input('amount', sql.Decimal(12, 2), amount)
             .input('categoryId', sql.Int, categoryID)
+            .input('userId', sql.Int, UserID)
             .query(`
-            
-            INSERT INTO Expenses(amount, categoryId)
+            INSERT INTO Expenses(amount, userId, categoryId)
             VALUES (
             @amount,
+            @userId,
             @categoryId
             )`)
 
