@@ -15,8 +15,9 @@ const expenseConroller = async (req, res) => {
 
         return res.status(201).json({
             message: "Expense added successfully",
-            rowsAffected: result.rowsAffected
+            data: result
         })
+
     }
     catch (err) {
         console.error(err)
