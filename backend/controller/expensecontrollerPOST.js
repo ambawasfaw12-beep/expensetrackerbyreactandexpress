@@ -1,4 +1,4 @@
-import expenseModel from "../model/expensemodel.js"
+import expenseModel from "../model/expensemodelPOST.js"
 
 const expenseConroller = async (req, res) => {
 

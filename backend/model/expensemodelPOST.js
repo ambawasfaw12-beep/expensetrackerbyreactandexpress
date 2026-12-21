@@ -1,5 +1,4 @@
-import sql from '../config/databseconnection.js'
-import { databaseConnection } from '../config/databseconnection.js'
+import sql, { databaseConnection } from '../config/databseconnection.js'
 
 const expenseModel = async (type, name, amount, UserID) => {
 
