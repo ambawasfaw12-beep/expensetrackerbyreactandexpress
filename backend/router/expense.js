@@ -4,6 +4,6 @@ import authorizationmiddelWare from "../middleware/authorization.js"
 
 const expenseRouter = express.Router()
 
-expenseRouter.post('/', expenseConroller)
+expenseRouter.post('/', authorizationmiddelWare, expenseConroller)
 
 export default expenseRouter
