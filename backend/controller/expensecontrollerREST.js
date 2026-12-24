@@ -2,6 +2,7 @@ import sql from "../config/databseconnection.js"
 import { getAllExpensesDB } from "../model/expensemodleREST.js"
 import { getExpensName } from "../model/expensemodleREST.js"
 import { getExpenseID } from "../model/expensemodleREST.js"
+import { updateExpenseDB } from "../model/expensemodleREST.js"
 
 export const getAllExpenses = async (req, res) => {
 
@@ -60,5 +61,33 @@ export const getExpenseByID = async (req, res) => {
         return res.status(500).json({
             message: "Failed to load expense"
         })
+    }
+}
+
+export const updateExpense = async (req, res) => {
+    const UserID = req.user.id
+    const expenseID = req.query.id
+    const { type, name, amount } = req.body
+
+    try {
+        const result = await updateExpenseDB(UserID, expenseID, type, name, amount)
+        res.status(200).json({
+            data: result
+        })
+    }
+    catch (err) {
+
+    }
+}
+
+export const deleteExpense = async (req, res) => {
+    const UserID = req.user.id
+    const expenseID = req.query.id
+
+    try {
+
+    }
+    catch (err) {
+
     }
 }
