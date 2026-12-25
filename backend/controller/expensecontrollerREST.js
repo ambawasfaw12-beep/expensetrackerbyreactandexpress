@@ -1,4 +1,3 @@
-import sql from "../config/databseconnection.js"
 import { getAllExpensesDB } from "../model/expensemodleREST.js"
 import { getExpensName } from "../model/expensemodleREST.js"
 import { getExpenseID } from "../model/expensemodleREST.js"
@@ -71,7 +70,16 @@ export const updateExpense = async (req, res) => {
 
     try {
         const result = await updateExpenseDB(UserID, expenseID, type, name, amount)
+
+        if(!result){
+            res.status(404).json({
+                message: "Expense not found",
+                data: [ ]
+            })
+        }
+
         res.status(200).json({
+            message: "updated successfully",
             data: result
         })
     }

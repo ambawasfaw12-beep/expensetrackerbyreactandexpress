@@ -15,5 +15,5 @@ expenseRouter.get('/', authorizationmiddelWare, getAllExpenses)
 expenseRouter.get('/serach', authorizationmiddelWare, getExpenseByName)
 expenseRouter.get('/:id', authorizationmiddelWare, getExpenseByID)
 expenseRouter.put('/', authorizationmiddelWare, updateExpense)
-expenseRouter.delete('/', authorizationmiddelWare, deleteExpense)
+//expenseRouter.delete('/', authorizationmiddelWare, deleteExpense)
 export default expenseRouter
