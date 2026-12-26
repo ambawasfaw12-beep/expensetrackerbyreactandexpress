@@ -7,20 +7,50 @@ import './Signup.css'
 function Signup() {
     const initailState = {
         email: "",
-        password: ""
+        password: "",
+        userName: ""
     }
 
+    const navigate = useNavigate()
     const [cridential, setCridentail] = useState(initailState)
     const [status, setStatus] = useState({ statusText: "", isError: false })
     const handleCridentail = event => {
         const { name, value } = event.target
-
         setCridentail(prev => ({ ...prev, [name]: value }))
+    }
+
+    const handleSubmit = async event => {
+        event.preventDefault()
+        try {
+
+            const response = await axios.post(`http://localhost:3000/register`, cridential)
+
+            const { message } = response.data
+
+            if (message === "An account with this email already exists") {
+                setStatus({
+                    statusText: "login email alreay exist",
+                    isError: true
+                })
+            } else if (message === "Account created successfully") {
+                setStatus({
+                    statusText: "Registerd",
+                    isError: false
+                })
+                navigate('/login')
+            }
+        }
+        catch (err) {
+            setStatus({
+                statusText: "Sign up falied",
+                isError: true
+            })
+        }
     }
 
     return (
         <div className="signup-page">
-            <form className="singup">
+            <form className="singup" onSubmit={handleSubmit}>
 
                 <h1>Create Account</h1>
 
