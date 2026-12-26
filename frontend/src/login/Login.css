@@ -1,4 +1,4 @@
-.login-page{
+.login-page {
     display: flex;
     height: 100vh;
     align-items: center;
@@ -10,7 +10,7 @@
     width: 100%;
     max-width: 450px;
     min-width: 300px;
-    height: 450px;
+    min-height: 470px;
     border: 1px solid var(--border);
     padding: 20px;
     border-radius: 10px;
@@ -19,34 +19,36 @@
     flex-direction: column;
     gap: 20px;
 }
-h1{
+
+.login h1 {
     text-align: center;
     font-size: 2.5rem;
 }
 
-.box{
+.box {
     display: flex;
     flex-direction: column;
     align-items: start;
     gap: 5px;
 }
 
-.box label, .box input{
+.box label,
+.box input {
     font-size: 1.5rem;
 }
 
-.box input{
+.box input {
     padding: 8px 0 8px 15px;
-    border:  1px solid rgb(200, 200, 200);
+    border: 1px solid rgb(200, 200, 200);
     border-radius: 5px;
     width: 100%;
 }
 
-.box input:focus{
+.box input:focus {
     outline: 1px solid greenyellow;
 }
 
-.loginBtn{
+.loginBtn {
     padding: 10px 20px;
     border: none;
     background: hsl(204, 47%, 58%);
@@ -54,13 +56,25 @@ h1{
     font-size: 1.3rem;
     color: white;
     cursor: pointer;
-    transition: background 1s ease;
+    transition: background .2s ease;
 }
 
-.loginBtn:hover{
-     background: hsl(204, 47%, 50%); 
+.loginBtn:hover {
+    background: hsl(204, 47%, 50%);
 }
 
-p{
+.login p {
     text-align: center;
+}
+
+.signup-link {
+    text-decoration: none;
+}
+
+.message {
+    color: #27d627;
+}
+
+.err {
+    color: #ff0000;
 }
