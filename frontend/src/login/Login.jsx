@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios'
 import './Login.css';
 
@@ -12,6 +12,7 @@ function Login() {
 
   const [cridential, setCridentail] = useState(initailState)
   const [status, setStatus] = useState({ statusText: "", isError: false })
+  const navigate = useNavigate()
 
   const handleCridentail = event => {
     const { name, value } = event.target
@@ -27,6 +28,10 @@ function Login() {
 
       if (token) {
         localStorage.setItem("jwtToken", token)
+      }
+
+      if(message === 'Login successful'){
+         navigate('/dashboard')
       }
 
       setStatus({

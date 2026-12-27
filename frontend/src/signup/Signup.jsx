@@ -37,7 +37,7 @@ function Signup() {
                     statusText: "Registerd",
                     isError: false
                 })
-                navigate('/login')
+                navigate('/')
             }
         }
         catch (err) {
@@ -71,7 +71,7 @@ function Signup() {
 
                 <button type="submit" className="loginBtn">Sign up</button>
 
-                <p>already have account ? <Link className="signup-link" to={'/login'}>log in</Link></p>
+                <p>already have account ? <Link className="signup-link" to={'/'}>log in</Link></p>
 
                 <p className={status.isError ? 'err' : 'message'}>{status.statusText}</p>
             </form>
